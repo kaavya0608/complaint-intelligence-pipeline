@@ -1,0 +1,10 @@
+Date received,Product,Sub-product,Issue,Sub-issue,Consumer complaint narrative,Company public response,Company,State,ZIP code,Tags,Submitted via,Date sent to company,Company response to consumer,Timely response?,Complaint ID
+2019-01-01,Mortgage,FHA mortgage,Trouble during payment process,None,"They lost my payment, then said ""pay again"".
+Second line.",,BANK A,CA,920XX,,Web,2019-01-02,Closed with explanation,Yes,1
+2024-12-31,Debt collection,Other debt,False statements,,,,COLLECTOR B,TX,75001,Servicemember,Phone,2024-12-31,Closed with explanation,Yes,2
+2021-06-15,Student loan,,Dealing with your lender,,   ,,LENDER C,,,,Web,2021-06-16,Closed with explanation,No,3
+2018-12-31,Mortgage,,Too early,,Out of range,,BANK A,CA,90001,,Web,2018-12-31,Closed,Yes,4
+2025-01-01,Mortgage,,Too late,,Out of range,,BANK A,CA,90001,,Web,2025-01-01,Closed,Yes,5
+not-a-date,Mortgage,,Bad date,,Text,,BANK A,CA,90001,,Web,2020-01-01,Closed,Yes,6
+2020-01-01,Mortgage,,Bad id,,Text,,BANK A,CA,90001,,Web,2020-01-01,Closed,Yes,abc
+2019-01-01,Mortgage,FHA mortgage,Trouble during payment process,None,Duplicate of complaint 1,,BANK A,CA,920XX,,Web,2019-01-02,Closed with explanation,Yes,1

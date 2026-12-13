@@ -1,0 +1,17 @@
+# data and model files (large, re-creatable)
+data/
+models/
+*.safetensors
+*.bin
+*.pt
+*.joblib
+
+# secrets
+.env
+
+# environment, caches, logs
+.venv/
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+logs/
