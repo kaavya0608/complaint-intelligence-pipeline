@@ -1,0 +1,12 @@
+label,complaints,narratives,training_examples,training_pct,tiny
+Credit reporting,4742008,1474546,844073,57.68,False
+Debt collection,453941,221532,187673,12.83,False
+Credit card,247131,128907,116661,7.97,False
+Checking or savings account,215804,104816,104588,7.15,False
+Mortgage,141450,73960,73748,5.04,False
+Money transfer or virtual currency,71318,42224,41844,2.86,False
+Vehicle loan or lease,55072,30745,30174,2.06,False
+Student loan,48961,27361,27145,1.86,False
+"Payday, title or personal loan",34910,19893,19714,1.35,False
+Prepaid card,26025,13529,13471,0.92,True
+Debt or credit management,7335,4265,4168,0.28,True

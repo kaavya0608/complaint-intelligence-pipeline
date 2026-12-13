@@ -16,30 +16,14 @@ from typing import Literal
 
 import psycopg
 
-from src.config import END_DATE, LOG_DIR, START_DATE
+from src.config import END_DATE, LOG_DIR, MIN_NARRATIVE_CHARS, START_DATE
 from src.db import apply_schema, connect
+from src.labels import PRODUCT_TO_LABEL
 
 log = logging.getLogger("quality_checks")
 
-# Every product name CFPB used in 2019-2024. An unknown name means the taxonomy changed
-# again and the label mapping needs updating.
-KNOWN_PRODUCTS = [
-    "Checking or savings account",
-    "Credit card",
-    "Credit card or prepaid card",
-    "Credit reporting or other personal consumer reports",
-    "Credit reporting, credit repair services, or other personal consumer reports",
-    "Debt collection",
-    "Debt or credit management",
-    "Money transfer, virtual currency, or money service",
-    "Mortgage",
-    "Payday loan, title loan, or personal loan",
-    "Payday loan, title loan, personal loan, or advance loan",
-    "Prepaid card",
-    "Student loan",
-    "Vehicle loan or lease",
-]
-MIN_NARRATIVE_CHARS = 20
+# An unknown name means CFPB changed its categories again and labels.py needs updating.
+KNOWN_PRODUCTS = list(PRODUCT_TO_LABEL)
 
 
 @dataclass(frozen=True)

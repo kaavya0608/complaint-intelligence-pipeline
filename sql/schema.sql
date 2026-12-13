@@ -59,3 +59,17 @@ CREATE TABLE IF NOT EXISTS dq_report (
     description    TEXT NOT NULL,
     PRIMARY KEY (run_at, check_name)
 );
+
+-- Written by src/labels.py. Join on product and COALESCE(sub_product, '').
+CREATE TABLE IF NOT EXISTS label_map (
+    product      TEXT NOT NULL,
+    sub_product  TEXT NOT NULL,   -- '' when the complaint has none
+    label        TEXT NOT NULL,
+    PRIMARY KEY (product, sub_product)
+);
+
+-- Rows the classifiers use: one per distinct narrative, each with a single clear label.
+CREATE TABLE IF NOT EXISTS training_examples (
+    complaint_id  BIGINT PRIMARY KEY REFERENCES complaints,
+    label         TEXT NOT NULL
+);

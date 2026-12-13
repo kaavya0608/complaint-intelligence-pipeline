@@ -27,6 +27,6 @@ def test_db() -> str:
 def conn(test_db: str) -> Iterator[psycopg.Connection]:
     with connect(test_db) as connection:
         apply_schema(connection)
-        connection.execute("TRUNCATE complaints, ingest_runs, dq_report")
+        connection.execute("TRUNCATE complaints, ingest_runs, dq_report, label_map, training_examples")
         connection.commit()
         yield connection

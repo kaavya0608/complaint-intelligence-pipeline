@@ -12,10 +12,12 @@ DATA_DIR = ROOT / "data"
 COMPLAINTS_CSV = DATA_DIR / "complaints.csv"
 SCHEMA_SQL = ROOT / "sql" / "schema.sql"
 LOG_DIR = ROOT / "logs"
+REPORTS_DIR = ROOT / "reports"
 
 START_DATE = date(2019, 1, 1)
 END_DATE = date(2024, 12, 31)
 CHUNK_SIZE = 100_000
+MIN_NARRATIVE_CHARS = 20
 
 
 def db_settings(dbname: str | None = None) -> dict[str, str]:
