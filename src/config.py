@@ -11,6 +11,7 @@ load_dotenv(ROOT / ".env")
 DATA_DIR = ROOT / "data"
 COMPLAINTS_CSV = DATA_DIR / "complaints.csv"
 SCHEMA_SQL = ROOT / "sql" / "schema.sql"
+LOG_DIR = ROOT / "logs"
 
 START_DATE = date(2019, 1, 1)
 END_DATE = date(2024, 12, 31)

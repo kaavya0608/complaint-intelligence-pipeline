@@ -45,3 +45,17 @@ CREATE OR REPLACE VIEW daily_counts AS
 SELECT date_received, product, state, COUNT(*) AS complaints
 FROM complaints
 GROUP BY date_received, product, state;
+
+-- Data quality history: one row per check per run, so results can be compared over time.
+CREATE TABLE IF NOT EXISTS dq_report (
+    run_at         TIMESTAMPTZ NOT NULL,
+    check_name     TEXT NOT NULL,
+    severity       TEXT NOT NULL CHECK (severity IN ('critical', 'warning')),
+    status         TEXT NOT NULL CHECK (status IN ('PASS', 'WARN', 'FAIL')),
+    rows_checked   BIGINT NOT NULL,
+    rows_failed    BIGINT NOT NULL,
+    pct_failed     DOUBLE PRECISION NOT NULL,
+    max_pct        DOUBLE PRECISION NOT NULL,   -- highest pct_failed that still passes
+    description    TEXT NOT NULL,
+    PRIMARY KEY (run_at, check_name)
+);
